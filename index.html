@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090014" />
+  <title>Checkpoint</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-bg" aria-hidden="true">
+    <div class="grid-floor"></div>
+    <div class="scanlines"></div>
+    <div class="noise"></div>
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+    <div class="floating-icons">
+      <span>◆</span><span>●</span><span>✦</span><span>▲</span><span>■</span><span>✕</span>
+    </div>
+  </div>
+
+  <main class="app-shell">
+    <section id="lockScreen" class="screen lock-screen is-active">
+      <div class="terminal-card lock-card">
+        <p class="eyebrow">Sistema sellado</p>
+        <h1>Checkpoint bloqueado</h1>
+        <p class="lock-copy">
+          El acceso se abrirá cuando llegue el momento exacto. Hasta entonces, solo queda mirar el contador.
+        </p>
+
+        <div class="countdown" aria-label="Cuenta atrás">
+          <div><strong id="days">00</strong><span>Días</span></div>
+          <div><strong id="hours">00</strong><span>Horas</span></div>
+          <div><strong id="minutes">00</strong><span>Min</span></div>
+          <div><strong id="seconds">00</strong><span>Seg</span></div>
+        </div>
+
+        <div class="status-line">
+          <span class="status-dot"></span>
+          <span id="lockStatusText">Esperando sincronización...</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="startScreen" class="screen start-screen" aria-hidden="true">
+      <div class="hero-panel">
+        <div class="glitch-title" data-text="PRESS START">PRESS START</div>
+        <p class="subtitle">Una ruta de dos jugadores. Varias misiones. Un destino clasificado.</p>
+
+        <form id="playerForm" class="player-form">
+          <label for="playerName">Nombre de la jugadora</label>
+          <input id="playerName" name="playerName" type="text" placeholder="Introduce tu nombre" autocomplete="off" maxlength="24" />
+          <button class="main-button" type="submit">Iniciar partida</button>
+        </form>
+
+        <button id="skipStart" class="ghost-button" type="button">Entrar sin nombre</button>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen" aria-hidden="true">
+      <header class="game-header">
+        <div>
+          <p class="eyebrow">Partida activa</p>
+          <h1 id="welcomeTitle">Bienvenida, Player 2</h1>
+        </div>
+        <button id="soundToggle" class="sound-toggle" type="button" aria-label="Activar o desactivar sonido">Sonido: OFF</button>
+      </header>
+
+      <section class="hud-grid">
+        <article class="hud-card">
+          <span class="hud-label">Progreso</span>
+          <strong id="progressValue">0%</strong>
+          <div class="progress-bar"><span id="progressBar"></span></div>
+        </article>
+        <article class="hud-card">
+          <span class="hud-label">Fecha de misión</span>
+          <strong>13/06</strong>
+          <small>Inicio operativo: sábado</small>
+        </article>
+        <article class="hud-card">
+          <span class="hud-label">Zona base</span>
+          <strong>Clasificada</strong>
+          <small>Se revelará por fases</small>
+        </article>
+      </section>
+
+      <section class="level-section" aria-live="polite">
+        <div class="section-heading level-heading">
+          <div>
+            <p class="eyebrow">Nivel actual</p>
+            <h2 id="currentLevelTitle">Cargando misión...</h2>
+          </div>
+          <span id="levelCounter" class="level-counter">00 / 00</span>
+        </div>
+
+        <div id="missionList" class="mission-list mission-single"></div>
+      </section>
+
+      <section class="inventory-section">
+        <details class="inventory-drawer">
+          <summary>
+            <span>
+              <span class="eyebrow">Inventario</span>
+              <strong>Objetos desbloqueados</strong>
+            </span>
+            <span id="inventoryCount" class="inventory-count">0</span>
+          </summary>
+          <div id="inventoryList" class="inventory-list"></div>
+        </details>
+      </section>
+
+      <section id="finalSection" class="final-section terminal-card" hidden>
+        <p class="eyebrow">Epílogo</p>
+        <h2>Cuando termine la última pantalla</h2>
+        <p>
+          Domingo tranquilo: desayuno, paseo corto por Riazor u Orzán, café si apetece y regreso temprano a casa.
+        </p>
+        <button id="resetGame" class="ghost-button danger" type="button">Reiniciar progreso local</button>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <audio id="soundStart" src="assets/sounds/start.mp3" preload="auto"></audio>
+  <audio id="soundUnlock" src="assets/sounds/unlock.mp3" preload="auto"></audio>
+  <audio id="soundError" src="assets/sounds/error.mp3" preload="auto"></audio>
+  <audio id="soundFinal" src="assets/sounds/final.mp3" preload="auto"></audio>
+  <audio id="soundBonus" src="assets/sounds/bonus.mp3" preload="auto"></audio>
+  <audio id="soundAmbient" src="assets/sounds/ambient.mp3" preload="auto" loop></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
